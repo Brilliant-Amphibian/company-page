@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nefoxion Technologies - Next-Level Solutions for Tomorrow's Challenges</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #0051BA 0%, #7C3AED 100%);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #0051BA 0%, #7C3AED 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-container {
+            margin-bottom: 2rem;
+        }
+
+        .logo {
+            max-width: 200px;
+            height: auto;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            font-style: italic;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #0051BA;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .icon {
+            font-size: 2.5rem;
+        }
+
+        /* Who We Are */
+        .who-we-are {
+            background: linear-gradient(to bottom, #f8f9ff 0%, #fff 100%);
+        }
+
+        .who-we-are p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        /* What We Do - Service Cards */
+        .services {
+            background: linear-gradient(to bottom, #fff 0%, #f0f4ff 100%);
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,81,186,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid #7C3AED;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,81,186,0.2);
+        }
+
+        .service-card h3 {
+            color: #0051BA;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .service-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .service-card li {
+            padding: 0.5rem 0;
+            color: #666;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .service-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #7C3AED;
+            font-weight: bold;
+        }
+
+        /* Mission, Vision, Values */
+        .mission-vision {
+            background: linear-gradient(135deg, #f8f9ff 0%, #fff 100%);
+        }
+
+        .mvv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .mvv-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(124,58,237,0.1);
+            border-left: 5px solid #7C3AED;
+        }
+
+        .mvv-card h3 {
+            color: #0051BA;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .mvv-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Core Values */
+        .values {
+            background: linear-gradient(to bottom, #fff 0%, #f8f9ff 100%);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .value-item {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #0051BA 0%, #7C3AED 100%);
+            border-radius: 12px;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .value-item:hover {
+            transform: scale(1.05);
+        }
+
+        .value-item .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .value-item h4 {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .value-item p {
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+
+        /* Leadership */
+        .leadership {
+            background: linear-gradient(to bottom, #f8f9ff 0%, #fff 100%);
+        }
+
+        .leader-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,81,186,0.1);
+            margin-top: 2rem;
+            border-top: 4px solid #7C3AED;
+        }
+
+        .leader-card h3 {
+            color: #0051BA;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .leader-card .position {
+            color: #7C3AED;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .leader-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Who We Serve */
+        .who-we-serve {
+            background: linear-gradient(to bottom, #fff 0%, #f0f4ff 100%);
+        }
+
+        .serve-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .serve-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #7C3AED;
+            box-shadow: 0 2px 10px rgba(0,81,186,0.1);
+            color: #666;
+            font-weight: 500;
+        }
+
+        /* What Makes Different */
+        .different {
+            background: linear-gradient(135deg, #f8f9ff 0%, #fff 100%);
+        }
+
+        .difference-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .difference-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(124,58,237,0.1);
+            border-top: 4px solid #0051BA;
+        }
+
+        .difference-item h4 {
+            color: #0051BA;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .difference-item p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Commitment */
+        .commitment {
+            background: linear-gradient(135deg, #0051BA 0%, #7C3AED 100%);
+            color: white;
+        }
+
+        .commitment p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .commitment-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .commitment-item {
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid white;
+            backdrop-filter: blur(10px);
+        }
+
+        .commitment-item h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Operating Model */
+        .operating-model {
+            background: linear-gradient(to bottom, #fff 0%, #f8f9ff 100%);
+        }
+
+        .model-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .model-item {
+            background: linear-gradient(135deg, #0051BA 0%, #7C3AED 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(0,81,186,0.2);
+        }
+
+        /* Closing */
+        .closing {
+            background: linear-gradient(135deg, #7C3AED 0%, #0051BA 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+        }
+
+        .closing h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .closing p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #0051BA 0%, #7C3AED 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        .footer-links {
+            margin-top: 1rem;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 1rem;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .service-grid,
+            .mvv-grid,
+            .values-grid,
+            .serve-list,
+            .difference-grid,
+            .commitment-items,
+            .model-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        section {
+            animation: fadeInUp 0.8s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#who-we-are">Who We Are</a></li>
+            <li><a href="#what-we-do">What We Do</a></li>
+            <li><a href="#mission-vision">Mission & Vision</a></li>
+            <li><a href="#values">Values</a></li>
+            <li><a href="#leadership">Leadership</a></li>
+            <li><a href="#who-we-serve">Who We Serve</a></li>
+        </ul>
+    </nav>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="logo.png" alt="Nefoxion Technologies Logo" class="logo">
+            </div>
+            <h1>NEFOXION TECHNOLOGIES</h1>
+            <p class="tagline">Next-Level Solutions for Tomorrow's Challenges</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <!-- Who We Are -->
+        <section class="who-we-are" id="who-we-are">
+            <h2 class="section-title">
+                <span class="icon">🌍</span> Who We Are
+            </h2>
+            <p>NEFOXION TECHNOLOGIES is a next-generation technology solutions company founded in 2023, built to help organizations navigate complexity, strengthen security, and scale intelligently in a digital-first world.</p>
+            <p>Rooted in Nigeria and operating as a remote-first global technology partner, NEFOXION serves startups, enterprises, and public sector organizations seeking reliable, secure, and future-ready digital systems.</p>
+            <p>We exist at the intersection of Artificial Intelligence, Cybersecurity, Cloud Infrastructure, and IT Services — delivering integrated solutions that are intelligent, resilient, and scalable.</p>
+            <p><strong>NEFOXION is not just a service provider. We are a strategic technology partner focused on long-term transformation.</strong></p>
+        </section>
+
+        <!-- What We Do -->
+        <section class="services" id="what-we-do">
+            <h2 class="section-title">
+                <span class="icon">⚙️</span> What We Do
+            </h2>
+            <p>NEFOXION TECHNOLOGIES delivers enterprise-grade solutions across four core pillars:</p>
+            
+            <div class="service-grid">
+                <!-- AI Solutions -->
+                <div class="service-card">
+                    <h3>🤖 Artificial Intelligence Solutions</h3>
+                    <p>We design and deploy intelligent systems that help organizations automate operations, improve decision-making, and enhance customer engagement.</p>
+                    <ul>
+                        <li>AI automation systems</li>
+                        <li>Conversational AI (chatbots & virtual assistants)</li>
+                        <li>Predictive analytics models</li>
+                        <li>Workflow automation</li>
+                        <li>Intelligent data processing systems</li>
+                        <li>AI integration into enterprise environments</li>
+                    </ul>
+                    <p><strong>Focus:</strong> Practical AI — solutions that create measurable business impact.</p>
+                </div>
+
+                <!-- Cybersecurity -->
+                <div class="service-card">
+                    <h3>🔒 Cybersecurity & Risk Management</h3>
+                    <p>Security is foundational to everything we build. We provide proactive cybersecurity services designed to protect digital assets and reduce risk exposure.</p>
+                    <ul>
+                        <li>Security architecture design</li>
+                        <li>Cloud security implementation</li>
+                        <li>Vulnerability assessments</li>
+                        <li>Risk analysis & mitigation</li>
+                        <li>Identity & Access Management (IAM)</li>
+                        <li>Compliance-driven frameworks</li>
+                    </ul>
+                    <p><strong>Mindset:</strong> Security-first in every deployment.</p>
+                </div>
+
+                <!-- Cloud Computing -->
+                <div class="service-card">
+                    <h3>☁️ Cloud Computing & Infrastructure</h3>
+                    <p>We help organizations modernize infrastructure and transition confidently to cloud environments across leading ecosystems.</p>
+                    <ul>
+                        <li>Cloud migration strategy</li>
+                        <li>Hybrid & multi-cloud architecture</li>
+                        <li>Infrastructure design</li>
+                        <li>DevOps enablement</li>
+                        <li>Performance optimization</li>
+                        <li>Cost optimization</li>
+                    </ul>
+                    <p><strong>Philosophy:</strong> Secure. Scalable. Sustainable.</p>
+                </div>
+
+                <!-- IT Services -->
+                <div class="service-card">
+                    <h3>🛠️ IT Services & Digital Transformation</h3>
+                    <p>We provide the operational backbone that keeps organizations efficient and competitive.</p>
+                    <ul>
+                        <li>Infrastructure management</li>
+                        <li>System integration</li>
+                        <li>Enterprise technology advisory</li>
+                        <li>Technical architecture consulting</li>
+                        <li>Managed IT support</li>
+                        <li>Digital transformation strategy</li>
+                    </ul>
+                    <p><strong>Alignment:</strong> Technology decisions with business outcomes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission & Vision -->
+        <section class="mission-vision" id="mission-vision">
+            <h2 class="section-title">
+                <span class="icon">🎯</span> Mission & Vision
+            </h2>
+            
+            <div class="mvv-grid">
+                <div class="mvv-card">
+                    <h3>🎯 Our Mission</h3>
+                    <p>To deliver secure, scalable, and intelligent technology solutions that empower organizations to innovate with confidence and operate without limitations.</p>
+                </div>
+
+                <div class="mvv-card">
+                    <h3>🔮 Our Vision</h3>
+                    <p>To become one of the world's most trusted partners in intelligent digital transformation — recognized for innovation, security, and operational excellence.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Values -->
+        <section class="values" id="values">
+            <h2 class="section-title">
+                <span class="icon">💎</span> Core Values
+            </h2>
+            
+            <div class="values-grid">
+                <div class="value-item">
+                    <div class="icon">💡</div>
+                    <h4>Innovation with Purpose</h4>
+                    <p>We build solutions that solve real problems — not just impressive demos.</p>
+                </div>
+
+                <div class="value-item">
+                    <div class="icon">🔐</div>
+                    <h4>Security by Design</h4>
+                    <p>Every system we engineer is built with protection as a priority.</p>
+                </div>
+
+                <div class="value-item">
+                    <div class="icon">🤝</div>
+                    <h4>Integrity & Trust</h4>
+                    <p>We operate transparently and build long-term partnerships.</p>
+                </div>
+
+                <div class="value-item">
+                    <div class="icon">⭐</div>
+                    <h4>Excellence in Execution</h4>
+                    <p>We maintain enterprise-grade standards in every deployment.</p>
+                </div>
+
+                <div class="value-item">
+                    <div class="icon">🌐</div>
+                    <h4>Global Thinking, Local Roots</h4>
+                    <p>We are proudly Nigerian-founded, globally oriented.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leadership -->
+        <section class="leadership" id="leadership">
+            <h2 class="section-title">
+                <span class="icon">👔</span> Leadership
+            </h2>
+            
+            <div class="leader-card">
+                <h3>Olayide Olatunji</h3>
+                <div class="position">Founder & Chief Executive Officer</div>
+                <p>Olayide Olatunji leads NEFOXION TECHNOLOGIES with a forward-thinking vision grounded in technical excellence and strategic clarity. As a multi-certified Cloud Network Engineer and Cybersecurity Architect, he brings hands-on expertise across enterprise cloud platforms, security architecture, and digital systems engineering.</p>
+                
+                <p style="margin-top: 1.5rem;"><strong>Leadership Philosophy:</strong></p>
+                <ul style="color: #666; margin-top: 0.5rem;">
+                    <li>Intelligent innovation</li>
+                    <li>Security-first architecture</li>
+                    <li>Long-term scalability</li>
+                    <li>Ethical technology deployment</li>
+                </ul>
+                
+                <p style="margin-top: 1.5rem;">Under his direction, NEFOXION was established in 2023 to address a growing need for integrated AI, Cloud, and Security solutions that businesses can trust.</p>
+            </div>
+        </section>
+
+        <!-- Who We Serve -->
+        <section class="who-we-serve" id="who-we-serve">
+            <h2 class="section-title">
+                <span class="icon">🎯</span> Who We Serve
+            </h2>
+            <p>NEFOXION TECHNOLOGIES works with organizations across various sectors:</p>
+            
+            <div class="serve-list">
+                <div class="serve-item">🚀 Startups seeking scalable infrastructure</div>
+                <div class="serve-item">🏢 SMEs modernizing their digital systems</div>
+                <div class="serve-item">🏛️ Enterprises strengthening cybersecurity posture</div>
+                <div class="serve-item">🏛️ Government and public sector organizations</div>
+                <div class="serve-item">💡 Innovation-driven organizations adopting AI</div>
+            </div>
+            
+            <p style="margin-top: 2rem; color: #666;">We operate across Nigeria, Africa, and international markets through our remote-first model.</p>
+        </section>
+
+        <!-- What Makes Different -->
+        <section class="different" id="different">
+            <h2 class="section-title">
+                <span class="icon">⚡</span> What Makes NEFOXION Different
+            </h2>
+            
+            <div class="difference-grid">
+                <div class="difference-item">
+                    <h4>🔗 Integrated Intelligence</h4>
+                    <p>We combine AI, cloud, and cybersecurity — not as isolated services, but as a unified ecosystem.</p>
+                </div>
+
+                <div class="difference-item">
+                    <h4>🏆 Enterprise-Grade Standards</h4>
+                    <p>Even small deployments are built with enterprise-level rigor and attention to detail.</p>
+                </div>
+
+                <div class="difference-item">
+                    <h4>🔒 Security-Embedded Architecture</h4>
+                    <p>Security is not an add-on; it is foundational to every solution we deliver.</p>
+                </div>
+
+                <div class="difference-item">
+                    <h4>🚀 Future-Focused Thinking</h4>
+                    <p>Our systems are designed to scale with evolving digital demands and emerging technologies.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Operating Model -->
+        <section class="operating-model">
+            <h2 class="section-title">
+                <span class="icon">🔄</span> Our Operating Model
+            </h2>
+            
+            <div class="model-list">
+                <div class="model-item">🌍 Remote-first organization</div>
+                <div class="model-item">🌐 Globally accessible service delivery</div>
+                <div class="model-item">☁️ Cloud-native internal operations</div>
+                <div class="model-item">⚡ Agile execution framework</div>
+                <div class="model-item">🤝 Client-collaborative approach</div>
+            </div>
+            
+            <p style="margin-top: 2rem; color: #666; text-align: center;">This allows us to deliver flexibility, efficiency, and speed without compromising quality.</p>
+        </section>
+
+        <!-- Our Commitment -->
+        <section class="commitment">
+            <h2 class="section-title" style="color: white; border-color: white;">
+                <span class="icon">💪</span> Our Commitment
+            </h2>
+            
+            <p>At NEFOXION TECHNOLOGIES, we believe:</p>
+            <ul style="list-style: none;">
+                <li style="margin-bottom: 1rem; font-size: 1.1rem;"><strong>✓ Technology should simplify, not complicate.</strong></li>
+                <li style="margin-bottom: 1rem; font-size: 1.1rem;"><strong>✓ Security should be proactive, not reactive.</strong></li>
+                <li style="margin-bottom: 1rem; font-size: 1.1rem;"><strong>✓ Innovation should be responsible, not reckless.</strong></li>
+            </ul>
+
+            <p style="margin-top: 2rem;">We are committed to building digital ecosystems that are:</p>
+            
+            <div class="commitment-items">
+                <div class="commitment-item">
+                    <h4>🧠 Intelligent</h4>
+                    <p>Powered by advanced AI and smart automation.</p>
+                </div>
+                <div class="commitment-item">
+                    <h4>🔐 Secure</h4>
+                    <p>Protected with enterprise-grade security measures.</p>
+                </div>
+                <div class="commitment-item">
+                    <h4>📈 Scalable</h4>
+                    <p>Built to grow with your organization.</p>
+                </div>
+                <div class="commitment-item">
+                    <h4>🌱 Sustainable</h4>
+                    <p>Designed for long-term success and impact.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Closing Statement -->
+        <section class="closing">
+            <h2>NEFOXION TECHNOLOGIES</h2>
+            <p style="font-size: 1.3rem; font-weight: 600;">Next-Level Solutions for Tomorrow's Challenges</p>
+            <p style="margin-top: 1.5rem;">NEFOXION TECHNOLOGIES stands at the forefront of modern digital transformation — delivering intelligent systems, secure infrastructures, and scalable cloud solutions for organizations ready to embrace the future.</p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Nefoxion Technologies. All Rights Reserved.</p>
+        <p>🌍 Remote-First | Global Reach | Nigerian-Founded</p>
+        <div class="footer-links">
+            <a href="#top">Back to Top</a>
+        </div>
+    </footer>
+
+</body>
+</html>
